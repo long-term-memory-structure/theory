@@ -5,6 +5,7 @@ description: >-
   This page explains why, and what you can use now.
 url: https://theory.ltms.sh
 baseurl: ""
+source_link: https://github.com/long-term-memory-structure
 markdown: kramdown
 exclude: [diagrams/drawn.json]
 defaults:

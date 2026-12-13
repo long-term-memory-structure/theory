@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 {% seo %}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css?v={{ site.github.build_revision | slice: 0, 8 }}">
 </head>
 <body>
 <a class="skip" href="#content">Skip to the content</a>
 <header class="bar">
 <a class="home" href="https://ltms.sh/"><svg class="mark" viewBox="0 0 14 14" width="28" height="28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h4v4h-4zM5 0h9v4h-9zM0 5h14v4h-14zM0 10h4v4h-4zM5 10h9v4h-9z"/></svg> ltms.sh</a>
-<nav aria-label="The other pages">
-<a href="https://structure.ltms.sh/">Structure</a>
-<a href="https://semantic.ltms.sh/">Semantic</a>
-<a href="https://reader.ltms.sh/">Reader</a>
-<a href="https://driver.ltms.sh/">Driver</a>
-<a href="https://compaction.ltms.sh/">Compaction</a>
-<a href="https://ragdag.ltms.sh/">RAGDAG</a>
-<a href="https://github.com/long-term-memory-structure">GitHub</a>
+<nav aria-label="Our pages">
+{%- assign pages = "Theory https://theory.ltms.sh,Structure https://structure.ltms.sh,Semantic https://semantic.ltms.sh,Reader https://reader.ltms.sh,Driver https://driver.ltms.sh,Compaction https://compaction.ltms.sh,RAGDAG https://ragdag.ltms.sh,Hebrew https://hebrew.ltms.sh,Arc https://arc.ltms.sh" | split: "," %}
+{%- for p in pages %}{% assign w = p | split: " " %}
+<a href="{{ w[1] }}/"{% if w[1] == site.url %} aria-current="page"{% endif %}>{{ w[0] }}</a>
+{%- endfor %}
+<a href="{{ site.source_link | default: site.github.repository_url }}">GitHub</a>
 </nav>
 </header>
 <main id="content">
 {{ content }}
 </main>
 <script>
-// "On this page", made from the headings; without JavaScript the page is whole, and only this list is missing.
+// Two small comforts; without JavaScript the page is whole. A short command is never broken across two lines ("--check"),
+// and "On this page" is made from the headings.
+for (const c of document.querySelectorAll('main :not(pre) > code')) if (c.textContent.length <= 28) c.classList.add('whole');
 (() => {
   const heads = [...document.querySelectorAll('main > h2[id], main > h3[id]')];
   if (heads.length < 4) return;
