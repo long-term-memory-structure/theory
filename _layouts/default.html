@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{% seo %}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css?v={{ site.github.build_revision | slice: 0, 8 }}">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="bar">
+<a class="home" href="https://ltms.sh/"><svg class="mark" viewBox="0 0 14 14" width="28" height="28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h4v4h-4zM5 0h9v4h-9zM0 5h14v4h-14zM0 10h4v4h-4zM5 10h9v4h-9z"/></svg> ltms.sh</a>
+<nav aria-label="The other pages">
+<a href="https://structure.ltms.sh/">Structure</a>
+<a href="https://semantic.ltms.sh/">Semantic</a>
+<a href="https://reader.ltms.sh/">Reader</a>
+<a href="https://driver.ltms.sh/">Driver</a>
+<a href="https://compaction.ltms.sh/">Compaction</a>
+<a href="https://ragdag.ltms.sh/">RAGDAG</a>
+<a href="https://github.com/long-term-memory-structure">GitHub</a>
+</nav>
+</header>
+<main id="content">
+{{ content }}
+</main>
+<script>
+// "On this page", made from the headings; without JavaScript the page is whole, and only this list is missing.
+(() => {
+  const heads = [...document.querySelectorAll('main > h2[id], main > h3[id]')];
+  if (heads.length < 4) return;
+  const box = document.createElement('details'), list = document.createElement('ul'), name = document.createElement('summary');
+  box.className = 'toc'; name.textContent = 'On this page'; box.append(name, list);
+  for (const h of heads) {
+    const li = document.createElement('li'), a = document.createElement('a');
+    li.className = h.localName; a.href = '#' + h.id; a.textContent = h.textContent; li.append(a); list.append(li);
+  }
+  const wide = matchMedia('(min-width: 92rem)'), fit = () => { box.open = wide.matches; };
+  wide.addEventListener('change', fit); fit();
+  list.addEventListener('click', (e) => { if (!wide.matches && e.target.localName === 'a') box.open = false; });
+  document.querySelector('main').prepend(box);
+})();
+</script>
+</body>
+</html>

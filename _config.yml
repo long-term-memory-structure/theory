@@ -1,0 +1,22 @@
+# GitHub Pages: theory.ltms.sh shows this repository's README, in _layouts/default.html
+title: "Long-Term Memory Structure: the theory"
+description: >-
+  The design keeps everything an AI agent has done and only ever adds to it, and the agent reads back just the part it needs, by its address.
+  This page explains why, and what you can use now.
+url: https://theory.ltms.sh
+baseurl: ""
+markdown: kramdown
+exclude: [diagrams/drawn.json]
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+      title: "Long-Term Memory Structure: the theory"
+      image:
+        path: /assets/card.png
+        width: 1280
+        height: 640
+        alt: >-
+          The Long-Term Memory Structure mark. The design keeps everything an AI agent has done and only ever adds to it, and the agent reads back just
+          the part it needs, by its address.

@@ -1,0 +1,32 @@
+{
+ "problem-every-step": {
+  "source": "a407ce15680b1668",
+  "width": 1020,
+  "height": 613
+ },
+ "problem-split-two-ways": {
+  "source": "26c18151936b568e",
+  "width": 688,
+  "height": 636
+ },
+ "solution-memory-in-window-or-on-disk": {
+  "source": "7080e54570190de7",
+  "width": 1523,
+  "height": 905
+ },
+ "solution-ragdag": {
+  "source": "b011f5370b20273c",
+  "width": 1178,
+  "height": 408
+ },
+ "technicals-who-uses-what": {
+  "source": "c249d22ac945b5aa",
+  "width": 1029,
+  "height": 997
+ },
+ "technicals-address-to-line": {
+  "source": "268eb93952f2b612",
+  "width": 726,
+  "height": 579
+ }
+}

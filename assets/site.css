@@ -1,0 +1,93 @@
+/* theory.ltms.sh: the look of ltms.sh (its colours, its two fonts, served from here), set for one long read.
+   Text stands in a column of 44rem; pictures may take up to 64rem. Light and dark follow the reader's system, as the pictures do. */
+@font-face {
+  font-family: "Assistant";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("fonts/assistant-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Code Pro";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/SourceCodePro-Regular.ttf.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #595959;
+  --soft: #f3f0e8;
+  --rule: #767676;
+  --hair: #dedbd2;
+  --code: "Source Code Pro", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0f0f;
+    --text: #f0f0f0;
+    --muted: #a9a9a9;
+    --soft: #16191e;
+    --rule: #8a8a8a;
+    --hair: #2a3038;
+  }
+}
+
+html { background: var(--bg); color: var(--text); text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.125rem/1.6 "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.skip:not(:focus) { position: absolute; clip-path: inset(50%); white-space: nowrap; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; max-inline-size: 64rem; margin-inline: auto; padding: .75rem 1.25rem;
+  border-block-end: 1px solid var(--hair); font-size: 1rem; }
+.bar a { display: inline-flex; align-items: center; min-block-size: 1.75rem; text-decoration-line: none; }
+.bar a:hover { text-decoration-line: underline; }
+.home { gap: .625rem; font-weight: 700; margin-inline-end: auto; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0 1.125rem; color: var(--muted); }
+.bar nav a:hover { color: var(--text); }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44rem) minmax(0, 1fr); max-inline-size: 64rem; margin-inline: auto; padding: 1.5rem 1.25rem 4rem; }
+main > * { grid-column: 2; min-inline-size: 0; }
+main > p:has(> picture), main > p:has(> img), main > picture { grid-column: 1 / -1; margin-block: .75rem 1.75rem; }
+
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.2; text-wrap: balance; scroll-margin-block-start: 1rem; }
+h1 { margin: 1rem 0 1.25rem; font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); }
+h2 { margin: 3rem 0 1rem; padding-block-end: .375rem; border-block-end: 2px solid var(--rule); font-size: 1.875rem; }
+h3 { margin: 2rem 0 .75rem; font-size: 1.375rem; }
+h4 { margin: 1.5rem 0 .5rem; font-size: 1.125rem; }
+p, ul, ol, table, pre { margin: 0 0 1.125rem; }
+ul, ol { padding-inline-start: 1.5rem; }
+li { margin-block-end: .5rem; }
+
+img { display: block; max-inline-size: 100%; block-size: auto; margin-inline: auto; border-radius: 14px; }
+
+code, pre { font-family: var(--code); }
+code { font-size: .88em; overflow-wrap: anywhere; }
+:not(pre) > code { padding: .1em .3em; border-radius: 4px; background: var(--soft); }
+div.highlighter-rouge { margin: 0 0 1.125rem; }
+pre { box-sizing: border-box; margin: 0; padding: .875rem 1rem; border: 1px solid var(--hair); border-radius: 8px; background: var(--soft); line-height: 1.5;
+  white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { font-size: .84em; }
+
+table { border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+th, td { padding: .5rem .75rem; border: 1px solid var(--hair); text-align: start; vertical-align: baseline; }
+th { background: var(--soft); }
+@media (max-width: 40rem) { table { display: block; overflow-x: auto; } }
+
+.toc { margin-block-end: .5rem; font-size: 1rem; line-height: 1.35; color: var(--muted); }
+.toc summary { inline-size: fit-content; padding-block: .25rem; cursor: pointer; font-weight: 700; color: var(--text); }
+.toc ul { list-style: none; margin: .25rem 0 0; padding: 0; }
+.toc li { margin: 0; }
+.toc .h3 { padding-inline-start: 1rem; }
+.toc a { display: inline-block; padding-block: .25rem; text-decoration-line: none; }
+.toc a:hover { color: var(--text); text-decoration-line: underline; }
+/* Beside the text where there is room: 64rem of page in the middle, 14rem at its left. */
+@media (min-width: 92rem) {
+  .toc { position: fixed; inset-block-start: 5rem; inset-inline-start: calc(50% - 46rem); inline-size: 13rem; max-block-size: calc(100vh - 7rem); overflow-y: auto; margin: 0; font-size: .9375rem; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media print { .bar nav, .toc, .skip { display: none; } }
