@@ -11,7 +11,7 @@
 {%- endcomment -%}
 {%- assign person = "https://persistentsubstrate.com/#ohav-ben-yanai" -%}
 {%- assign person_name = "Ohav Ben Yanai (אוהב בן ינאי)" -%}
-{%- capture person_link -%}<a{% if site.person_is == "author" %} rel="author"{% endif %} href="https://persistentsubstrate.com/">Ohav Ben Yanai (<span lang="he" dir="rtl">אוהב בן ינאי</span>)</a>{%- endcapture -%}
+{%- capture person_link -%}<a{% if site.person_is == "author" %} rel="author"{% endif %} href="https://ohav.ltms.sh/">Ohav Ben Yanai (<span lang="he" dir="rtl">אוהב בן ינאי</span>)</a>{%- endcapture -%}
 {%- if site.person_is == "author" -%}
   {%- assign role = "author" -%}
   {%- assign credit = "Built by Ohav Ben Yanai (אוהב בן ינאי) with Claude Code agents that I direct: I set the design and the rules, review the work, and make every release decision." -%}
@@ -71,7 +71,7 @@
 <meta name="twitter:{% if role == "author" %}creator{% else %}site{% endif %}" content="@ohavbenyanai">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Person","@id":"{{ person }}","name":"Ohav Ben Yanai","alternateName":"אוהב בן ינאי","url":"https://persistentsubstrate.com/","sameAs":["https://github.com/ohavben","https://www.linkedin.com/in/ohavb/","https://x.com/ohavbenyanai","https://www.npmjs.com/~oby1"]},
+{"@type":"Person","@id":"{{ person }}","name":"Ohav Ben Yanai","alternateName":"אוהב בן ינאי","url":"https://ohav.ltms.sh/","sameAs":["https://github.com/ohavben","https://www.linkedin.com/in/ohavb/","https://x.com/ohavbenyanai","https://www.npmjs.com/~oby1"]},
 {"@type":"WebSite","@id":"{{ site.url }}/#site","url":"{{ site.url }}/","name":{{ site_name | jsonify }},"inLanguage":"en","{{ role }}":{"@id":"{{ person }}"}},
 {"@type":"{{ kind }}","@id":"{{ here }}#work","url":"{{ here }}","name":{{ heading | jsonify }},{% if kind contains "Article" %}"headline":{{ heading | jsonify }},{% endif %}{% if about %}"description":{{ about | jsonify }},{% endif %}{% if kind == "SoftwareSourceCode" %}"codeRepository":{{ site.github.repository_url | jsonify }},{% endif %}"inLanguage":"en","{{ role }}":{"@id":"{{ person }}"}{% if role == "author" %},"creditText":{{ credit | jsonify }}{% endif %}}
 ]}
