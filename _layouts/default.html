@@ -1,10 +1,81 @@
 <!doctype html>
+{%- comment -%}
+  The shared page of the eight README sites at ltms.sh. Its head is written out here, line by line: the seo plugin that wrote it before joined a
+  site's name and its whole description into one title of 212 to 360 characters.
+
+  A site says in its _config.yml:  title, at most 60 characters  ·  site_name, its own, the same on no other site  ·  description, at most 155
+  ·  work_type, what its first page is in schema.org's words  ·  person_is: author. Without that last line the page says only "Published by":
+  the stronger word is never the default (hebrew.ltms.sh, for one, carries a byline of its own).
+
+  Every claim in the structured data stands in the visible page too: the work's name is the page's own heading, its credit is the line at the foot.
+{%- endcomment -%}
+{%- assign person = "https://persistentsubstrate.com/#ohav-ben-yanai" -%}
+{%- assign person_name = "Ohav Ben Yanai (אוהב בן ינאי)" -%}
+{%- capture person_link -%}<a{% if site.person_is == "author" %} rel="author"{% endif %} href="https://persistentsubstrate.com/">Ohav Ben Yanai (<span lang="he" dir="rtl">אוהב בן ינאי</span>)</a>{%- endcapture -%}
+{%- if site.person_is == "author" -%}
+  {%- assign role = "author" -%}
+  {%- assign credit = "Built by Ohav Ben Yanai (אוהב בן ינאי) with Claude Code agents that I direct: I set the design and the rules, review the work, and make every release decision." -%}
+{%- else -%}
+  {%- assign role = "publisher" -%}
+  {%- assign credit = "Published by Ohav Ben Yanai (אוהב בן ינאי)." -%}
+{%- endif -%}
+{%- comment -%} One page (docs/check.md of ltms) ends with that very sentence: here it stands once, at the foot. {%- endcomment -%}
+{%- assign said_above = credit | remove: " (אוהב בן ינאי)" | prepend: "<p>" | append: "</p>" -%}
+{%- assign site_name = site.site_name | default: site.title -%}
+{%- assign here = site.url | append: page.url | replace: "/index.html", "/" -%}
+{%- assign heading = page.title | default: page.name -%}
+{%- if page.url == "/" or page.url == "/index.html" -%}
+  {%- assign title = site.title -%}{%- assign about = site.description -%}{%- assign kind = site.work_type | default: "WebPage" -%}
+{%- else -%}
+  {%- assign title = heading | append: " · " | append: site_name -%}{%- assign about = page.description -%}{%- assign kind = "WebPage" -%}
+{%- endif -%}
+{%- assign card = page.image.path | default: page.image | absolute_url -%}
+{%- assign ending = page.path | split: "." | last %}
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title | escape }}</title>
+{%- if about %}
+<meta name="description" content="{{ about | escape }}">
+{%- endif %}
+{%- if role == "author" %}
+<meta name="author" content="Ohav Ben Yanai">
+{%- endif %}
+<meta name="robots" content="{{ page.robots | default: "index, follow, max-image-preview:large, max-snippet:-1" }}">
+<link rel="canonical" href="{{ here }}">
+{%- if ending == "md" %}
+<link rel="alternate" type="text/markdown" href="{{ site.url }}/{{ page.path }}" title="This page in Markdown">
+{%- endif %}
 <meta name="color-scheme" content="light dark">
-{% seo %}
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site_name | escape }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="{{ here }}">
+<meta property="og:title" content="{{ title | escape }}">
+{%- if about %}
+<meta property="og:description" content="{{ about | escape }}">
+{%- endif %}
+{%- if page.image %}
+<meta property="og:image" content="{{ card }}">
+{%- if page.image.width %}
+<meta property="og:image:width" content="{{ page.image.width }}">
+<meta property="og:image:height" content="{{ page.image.height }}">
+<meta property="og:image:alt" content="{{ page.image.alt | strip | escape }}">
+<meta name="twitter:image:alt" content="{{ page.image.alt | strip | escape }}">
+{%- endif %}
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:{% if role == "author" %}creator{% else %}site{% endif %}" content="@ohavbenyanai">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"{{ person }}","name":"Ohav Ben Yanai","alternateName":"אוהב בן ינאי","url":"https://persistentsubstrate.com/","sameAs":["https://github.com/ohavben","https://www.linkedin.com/in/ohavb/","https://x.com/ohavbenyanai","https://www.npmjs.com/~oby1"]},
+{"@type":"WebSite","@id":"{{ site.url }}/#site","url":"{{ site.url }}/","name":{{ site_name | jsonify }},"inLanguage":"en","{{ role }}":{"@id":"{{ person }}"}},
+{"@type":"{{ kind }}","@id":"{{ here }}#work","url":"{{ here }}","name":{{ heading | jsonify }},{% if kind contains "Article" %}"headline":{{ heading | jsonify }},{% endif %}{% if about %}"description":{{ about | jsonify }},{% endif %}{% if kind == "SoftwareSourceCode" %}"codeRepository":{{ site.github.repository_url | jsonify }},{% endif %}"inLanguage":"en","{{ role }}":{"@id":"{{ person }}"}{% if role == "author" %},"creditText":{{ credit | jsonify }}{% endif %}}
+]}
+</script>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -23,8 +94,11 @@
 </nav>
 </header>
 <main id="content">
-{{ content }}
+{{ content | remove: said_above }}
 </main>
+<footer class="credit">
+<p>{{ credit | replace: person_name, person_link }}</p>
+</footer>
 <script>
 // Two small comforts; without JavaScript the page is whole. A short command is never broken across two lines ("--check"),
 // and "On this page" is made from the headings.

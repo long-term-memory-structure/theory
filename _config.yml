@@ -1,8 +1,10 @@
-# GitHub Pages: theory.ltms.sh shows this repository's README, in _layouts/default.html
+# GitHub Pages: theory.ltms.sh shows this repository's README, in _layouts/default.html (which says what each line here is for)
 title: "Long-Term Memory Structure: the theory"
-description: >-
-  The design keeps everything an AI agent has done and only ever adds to it, and the agent reads back just the part it needs, by its address.
-  This page explains why, and what you can use now.
+site_name: "Long-Term Memory Structure: the theory"
+description: "The design keeps everything an AI agent has done and only ever adds to it, and the agent reads back just the part it needs, by its address."
+work_type: TechArticle
+person_is: author
+plugins: [jekyll-sitemap]
 url: https://theory.ltms.sh
 baseurl: ""
 source_link: https://github.com/long-term-memory-structure
@@ -13,7 +15,7 @@ defaults:
       path: ""
     values:
       layout: default
-      title: "Long-Term Memory Structure: the theory"
+      title: "Long-Term Memory Structure"   # the page's heading; the line above it in the README hides it from the builder
       image:
         path: /assets/card.png
         width: 1280

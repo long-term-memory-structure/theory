@@ -97,5 +97,8 @@ th { background: var(--soft); }
 @media (min-width: 92rem) {
   .toc { position: fixed; inset-block-start: 5rem; inset-inline-start: calc(50% - 46rem); inline-size: 13rem; max-block-size: calc(100vh - 7rem); overflow-y: auto; margin: 0; font-size: .9375rem; }
 }
+/* Who made it: one line at the foot, as wide as the text above it. */
+.credit { max-inline-size: 44rem; margin-inline: auto; padding: 0 1.25rem 3rem; font-size: 1rem; color: var(--muted); }
+.credit p { margin: 0; padding-block-start: 1rem; border-block-start: 1px solid var(--hair); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print { .bar nav, .toc, .skip { display: none; } }
