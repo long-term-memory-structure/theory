@@ -98,11 +98,14 @@
 </main>
 <footer class="credit">
 <p>{{ credit | replace: person_name, person_link }}</p>
+<p><a href="https://ltms.sh/accessibility/">Accessibility statement</a></p>
 </footer>
 <script>
-// Two small comforts; without JavaScript the page is whole. A short command is never broken across two lines ("--check"),
-// and "On this page" is made from the headings.
+// Three small comforts; without JavaScript the page is whole. A short command is never broken across two lines ("--check"),
+// a table wider than the screen can be reached and scrolled with the keyboard, and "On this page" is made from the headings.
 for (const c of document.querySelectorAll('main :not(pre) > code')) if (c.textContent.length <= 28) c.classList.add('whole');
+const reach = () => { for (const t of document.querySelectorAll('main table')) t.scrollWidth > t.clientWidth + 1 ? t.tabIndex = 0 : t.removeAttribute('tabindex'); };
+reach(); addEventListener('resize', reach); document.fonts?.ready.then(reach);
 (() => {
   const heads = [...document.querySelectorAll('main > h2[id], main > h3[id]')];
   if (heads.length < 4) return;
