@@ -102,3 +102,4 @@ th { background: var(--soft); }
 .credit p { margin: 0; padding-block-start: 1rem; border-block-start: 1px solid var(--hair); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print { .bar nav, .toc, .skip { display: none; } }
+.home .mark { flex: none; inline-size: 2rem; block-size: 2rem; }   /* the LTMS mark (S426) */
